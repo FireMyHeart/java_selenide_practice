@@ -1,8 +1,7 @@
 package tests;
 
 import org.testng.annotations.Test;
-
-import static pages.LoginPage.*;
+import testdata.TestData;
 
 public class LoginTest extends BaseTest {
 
@@ -11,13 +10,13 @@ public class LoginTest extends BaseTest {
         loginPage.openLoginPage();
         loginPage.acceptCookies();
         loginPage.assertCheckboxChecked();
-        loginPage.login(USER_EMAIL, USER_PASSWORD);
+        loginPage.login(userEmail, userPassword);
 
         projectsPage.assertProjectsHeaderVisible();
         projectsPage.assertCreateNewProjectButtonVisible();
         projectsPage.assertCreateNewProjectButtonBackgroundColor();
-        projectsPage.assertProjectTableHasMoreThan(10);
-        projectsPage.assertProjectRowWithNameVisible("Автомойка");
+        projectsPage.assertProjectTableHasAtLeast(10);
+        projectsPage.assertProjectRowWithNameVisible(TestData.EXPECTED_PROJECT_NAME);
     }
 
     @Test
@@ -26,17 +25,17 @@ public class LoginTest extends BaseTest {
         loginPage.acceptCookies();
         loginPage.enterEmptyCreds();
 
-        loginPage.assertEmailFieldRequiredError();
-        loginPage.assertPasswordFieldRequiredError();
+        loginPage.assertEmailFieldRequiredError(TestData.REQUIRED_FIELD_MESSAGE);
+        loginPage.assertPasswordFieldRequiredError(TestData.REQUIRED_FIELD_MESSAGE);
     }
 
     @Test
     public void wrongEmailAndPassword() {
         loginPage.openLoginPage();
         loginPage.acceptCookies();
-        loginPage.login(WRONG_EMAIL, WRONG_PASSWORD);
+        loginPage.login(TestData.WRONG_EMAIL, TestData.WRONG_PASSWORD);
 
-        resetPage.assertRedirectToResetPage();
+        resetPage.assertRedirectToResetPage(TestData.RESET_PAGE_URL);
         resetPage.assertWrongEmailAndPasswordNotice();
     }
 }

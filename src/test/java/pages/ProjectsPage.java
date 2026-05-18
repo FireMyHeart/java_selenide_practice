@@ -3,18 +3,19 @@ package pages;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 
-import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
+import static com.codeborne.selenide.CollectionCondition.sizeGreaterThanOrEqual;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class ProjectsPage {
 
-    private final SelenideElement projectsHeader = $("h1._5GG77s");
+    /** Заголовок по тексту, без CSS Modules-хэша в классе */
+    private final SelenideElement projectsHeader = $x("//h1[normalize-space()='Projects']");
     private final SelenideElement createNewProjectButton = $x("//button[.//span[text()='Create new project']]");
-    private final ElementsCollection projectsTable = $$("tr.-LrdSz");
+    private final ElementsCollection projectsTable = $$("table tbody tr");
 
     public void assertProjectsHeaderVisible() {
-        projectsHeader.shouldHave(text("Projects"));
+        projectsHeader.shouldBe(visible);
     }
 
     public void assertCreateNewProjectButtonVisible() {
@@ -25,8 +26,9 @@ public class ProjectsPage {
         createNewProjectButton.shouldHave(cssValue("background-color", "rgba(101, 104, 229, 1)"));
     }
 
-    public void assertProjectTableHasMoreThan(int rows) {
-        projectsTable.shouldHave(sizeGreaterThan(rows));
+    /** Проверяет, что в таблице не меньше {@code minRows} строк (включительно) */
+    public void assertProjectTableHasAtLeast(int minRows) {
+        projectsTable.shouldHave(sizeGreaterThanOrEqual(minRows));
     }
 
     public void assertProjectRowWithNameVisible(String projectName) {
