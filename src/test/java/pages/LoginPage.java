@@ -24,6 +24,7 @@ public class LoginPage {
 
     public void assertCheckboxChecked() {
         rememberCheckbox.shouldHave(attribute("checked"));
+        // rememberCheckbox.shouldBe(selected);
     }
 
     public void login(String email, String password) {
